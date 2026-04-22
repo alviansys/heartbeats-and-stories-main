@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 335 100% 98%;
+    --foreground: 330 32% 22%;
+
+    --card: 0 0% 100% / 0.54;
+    --card-foreground: 330 32% 22%;
+
+    --popover: 0 0% 100% / 0.92;
+    --popover-foreground: 330 32% 22%;
+
+    --primary: 333 85% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 329 76% 93%;
+    --secondary-foreground: 334 38% 28%;
+
+    --muted: 333 61% 95%;
+    --muted-foreground: 332 20% 45%;
+
+    --accent: 285 68% 92%;
+    --accent-foreground: 324 34% 28%;
+
+    --destructive: 0 84% 63%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 336 50% 86%;
+    --input: 336 45% 90%;
+    --ring: 333 85% 68%;
+
+    --surface: 0 0% 100% / 0.45;
+    --surface-foreground: 330 32% 22%;
+    --surface-strong: 337 78% 97% / 0.9;
+    --love: 334 86% 74%;
+    --love-foreground: 0 0% 100%;
+    --love-strong: 343 82% 62%;
+    --love-soft: 333 100% 96%;
+    --glow: 322 92% 83%;
+
+    --radius: 0.75rem;
+    --gradient-hero: radial-gradient(circle at top, hsl(330 100% 92% / 0.95), transparent 45%), linear-gradient(135deg, hsl(331 100% 97%), hsl(287 100% 96%) 50%, hsl(14 100% 97%));
+    --gradient-aurora: linear-gradient(135deg, hsl(334 100% 88% / 0.65), hsl(288 100% 90% / 0.6), hsl(15 100% 90% / 0.55));
+    --gradient-blush: linear-gradient(135deg, hsl(332 100% 99% / 0.92), hsl(335 95% 94% / 0.75));
+    --shadow-romantic: 0 18px 60px -24px hsl(335 72% 58% / 0.35);
+    --shadow-glow: 0 0 0 1px hsl(0 0% 100% / 0.35), 0 18px 50px -28px hsl(320 100% 70% / 0.55);
+
+    --sidebar-background: 335 100% 98%;
+    --sidebar-foreground: 330 32% 22%;
+    --sidebar-primary: 333 85% 68%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 329 76% 93%;
+    --sidebar-accent-foreground: 334 38% 28%;
+    --sidebar-border: 336 50% 86%;
+    --sidebar-ring: 333 85% 68%;
+  }
+
+  .dark {
+    --background: 325 33% 10%;
+    --foreground: 331 71% 96%;
+    --card: 325 33% 14% / 0.72;
+    --card-foreground: 331 71% 96%;
+    --popover: 325 33% 14% / 0.95;
+    --popover-foreground: 331 71% 96%;
+    --primary: 333 84% 76%;
+    --primary-foreground: 325 33% 14%;
+    --secondary: 318 28% 18%;
+    --secondary-foreground: 331 71% 96%;
+    --muted: 318 28% 18%;
+    --muted-foreground: 329 28% 74%;
+    --accent: 285 24% 24%;
+    --accent-foreground: 331 71% 96%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 321 28% 24%;
+    --input: 321 28% 24%;
+    --ring: 333 84% 76%;
+    --surface: 325 28% 16% / 0.7;
+    --surface-foreground: 331 71% 96%;
+    --surface-strong: 325 28% 18% / 0.92;
+    --love: 333 84% 76%;
+    --love-foreground: 325 33% 14%;
+    --love-strong: 342 78% 68%;
+    --love-soft: 318 34% 18%;
+    --glow: 317 88% 74%;
+    --gradient-hero: radial-gradient(circle at top, hsl(320 100% 18% / 0.9), transparent 42%), linear-gradient(135deg, hsl(325 35% 11%), hsl(305 32% 16%) 55%, hsl(355 35% 17%));
+    --gradient-aurora: linear-gradient(135deg, hsl(334 85% 58% / 0.24), hsl(288 68% 60% / 0.2), hsl(12 82% 60% / 0.16));
+    --gradient-blush: linear-gradient(135deg, hsl(325 28% 18% / 0.92), hsl(321 28% 15% / 0.74));
+    --shadow-romantic: 0 18px 65px -22px hsl(320 100% 45% / 0.35);
+    --shadow-glow: 0 0 0 1px hsl(0 0% 100% / 0.06), 0 18px 55px -26px hsl(320 100% 55% / 0.35);
+    --sidebar-background: 325 33% 10%;
+    --sidebar-foreground: 331 71% 96%;
+    --sidebar-primary: 333 84% 76%;
+    --sidebar-primary-foreground: 325 33% 14%;
+    --sidebar-accent: 318 28% 18%;
+    --sidebar-accent-foreground: 331 71% 96%;
+    --sidebar-border: 321 28% 24%;
+    --sidebar-ring: 333 84% 76%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-hero);
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-romantic {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: hsl(var(--love) / 0.24);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl border border-white/40 bg-surface backdrop-blur-xl shadow-romantic;
+  }
+
+  .glass-panel-strong {
+    @apply rounded-3xl border border-white/45 bg-surface-strong backdrop-blur-xl shadow-glow;
+  }
+
+  .romantic-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/50 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-glow transition duration-300 hover:-translate-y-1 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .romantic-button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/50 bg-white/55 px-5 py-3 text-sm font-semibold text-foreground shadow-romantic transition duration-300 hover:-translate-y-1 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  .section-heading {
+    @apply font-romantic text-3xl text-foreground md:text-4xl;
+  }
+
+  .romantic-input {
+    @apply w-full rounded-2xl border border-white/45 bg-white/55 px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/80 focus:border-love focus:ring-2 focus:ring-ring/25;
+  }
+
+  .mesh-orb {
+    @apply pointer-events-none absolute rounded-full bg-aurora blur-3xl opacity-90;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .falling-heart {
+    @apply pointer-events-none fixed -top-10 z-0 select-none;
+    animation: heart-fall linear infinite;
+  }
+
+  .sparkle-burst {
+    @apply pointer-events-none fixed z-[60] text-xl;
+    animation: sparkle-rise 0.9s ease-out forwards;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+
+  .animate-floaty {
+    animation: floaty 5s ease-in-out infinite;
+  }
+}
+
+@keyframes heart-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(18deg);
+  }
+}
+
+@keyframes sparkle-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.15);
+    opacity: 0;
+  }
+}
